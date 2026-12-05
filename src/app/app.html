@@ -1,8 +1,16 @@
 <!-- Página de prueba del paso 2. En el paso 4 la reemplazamos por el menú y las secciones. -->
 <main class="wrap prueba">
-  <span class="eyebrow">Paso 2 · Estilos base</span>
-  <h1>Keila Aristimuño</h1>
-  <p>Portfolio en construcción.</p>
+  <span class="eyebrow">Paso 3 · Datos</span>
+  <h1>{{ perfil.nombre }}</h1>
+  <p>{{ perfil.rol }} · {{ perfil.ubicacion }}</p>
+
+  <!-- Prueba de que los datos se leen: se borra en el paso 4 -->
+  <ul>
+    @for (p of proyectos; track p.id) {
+      <li><b>{{ p.nombre }}</b> ({{ p.stack.length }} tecnologías) · /proyectos/{{ p.id }}</li>
+    }
+  </ul>
+  <p>{{ tecnologias.length }} tecnologías cargadas.</p>
 
   <div class="fila">
     <a class="btn btn--primario" href="#">Botón primario</a>

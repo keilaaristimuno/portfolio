@@ -1,0 +1,64 @@
+// =====================================================================
+// TOKENS: todos los colores y fuentes del portfolio en un solo lugar.
+// Los componentes NUNCA usan un color "a mano" (#B8436F), siempre var(--accent).
+// Así el modo noche funciona solo: cambian los valores, no los componentes.
+// =====================================================================
+
+// ---------- Modo día: rosa pastel ----------
+:root {
+  --bg: #fff6f8;        // fondo de la página (rosa casi blanco)
+  --surface: #ffffff;   // tarjetas y formularios
+  --blush: #fbe3eb;     // rosa pastel: chips y bloques suaves
+  --petal: #f6c9d8;     // rosa pastel más intenso: bordes y detalles
+  --lilac: #eee6fa;     // lila pastel: segundo acento suave
+  --fg: #3b1e2c;        // texto (tinta ciruela, no negro puro)
+  --muted: #7e5e6c;     // texto secundario
+  --line: #f1d9e2;      // bordes finos
+  --accent: #b8436f;    // rosa frambuesa: botones y links (contraste AA sobre blanco)
+  --on-accent: #ffffff; // texto encima de --accent
+  --tile: #ffffff;      // fondo de los íconos de tecnologías (siempre claro)
+  --ok: #2e7d5b;
+  --err: #b3261e;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, Consolas, monospace;
+
+  --radius: 18px;
+  --ancho-max: 1080px;
+
+  color-scheme: light; // controles nativos (scroll, inputs) en claro
+}
+
+// ---------- Modo noche: ciruela ----------
+// Se define con un mixin para escribir los valores UNA sola vez
+// y usarlos en los dos casos de abajo.
+@mixin noche {
+  --bg: #1c1217;
+  --surface: #271920;
+  --blush: #3a2230;
+  --petal: #5a3446;
+  --lilac: #2e2440;
+  --fg: #f9e8ef;
+  --muted: #c9a9b7;
+  --line: #3b2631;
+  --accent: #f4a3c2;
+  --on-accent: #2a1220;
+  --tile: #f7eef2;
+  --ok: #7fd3ac;
+  --err: #ffb4ab;
+  color-scheme: dark;
+}
+
+// Caso 1: la persona eligió "noche" con el botón (TemaService pone data-theme="dark").
+:root[data-theme='dark'] {
+  @include noche;
+}
+
+// Caso 2: nunca tocó el botón y su sistema está en modo oscuro.
+// El :not([data-theme='light']) hace que si eligió "día", gane su elección.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include noche;
+  }
+}

@@ -1,0 +1,44 @@
+// Botones globales: se usan en todas las secciones, por eso no van en un componente.
+// Uso: <a class="btn btn--primario">  /  <button class="btn btn--borde btn--chico">
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+
+  &--primario { background: var(--accent); color: var(--on-accent); }
+  &--borde    { background: transparent;   color: var(--accent); }
+  &--suave    { background: var(--blush);  color: var(--fg); border-color: var(--petal); }
+  &--chico    { padding: 8px 14px; font-size: 0.9rem; }
+
+  &:disabled { opacity: 0.6; cursor: progress; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.15s;
+    &:hover { transform: translateY(-2px); }
+  }
+}
+
+// Botón cuadrado solo con ícono (modo día/noche, menú hamburguesa).
+.btn-icono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+
+  svg { width: 19px; height: 19px; }
+}

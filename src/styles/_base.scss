@@ -1,0 +1,79 @@
+// Reset mínimo y tipografía. Todo sale de los tokens.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; // el padding no agranda las cajas
+}
+
+html {
+  scroll-behavior: smooth; // los links #proyectos bajan suave
+  scroll-padding-top: 80px; // para que el menú fijo no tape el título de la sección
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; // respeta a quien desactivó las animaciones en su sistema
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s, color 0.25s; // cambio día/noche suave
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance; // reparte las palabras entre renglones
+}
+
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+h3 { font-size: 1.35rem; }
+
+p {
+  margin: 0;
+}
+
+// Foco visible para quien navega con teclado (accesibilidad).
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+// Contenedor centrado con margen lateral mínimo de 16px.
+.wrap {
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+// Etiqueta chica arriba de los títulos ("PROYECTOS", "CONTACTO").
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}

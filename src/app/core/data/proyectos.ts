@@ -1,9 +1,8 @@
 import { Proyecto } from '../models/proyecto.model';
 
 /**
- * TODOS los proyectos del portfolio.
- * Para sumar uno nuevo: agregá un objeto acá y poné sus capturas en public/proyectos/<id>/.
- * La tarjeta y su página "Cómo lo hice" (/proyectos/<id>) se generan solas.
+ * Proyectos del portfolio, en el orden en que se muestran.
+ * Cada proyecto genera su tarjeta y su página de detalle; las imágenes van en `public/proyectos/<id>/`.
  */
 export const PROYECTOS: Proyecto[] = [
   {
@@ -52,7 +51,7 @@ export const PROYECTOS: Proyecto[] = [
       'El cliente escanea un QR, pide de la carta, el pedido llega a cocina en tiempo real, paga y deja una reseña.',
     stack: ['angular', 'ionic', 'supabase', 'typescript'],
     demoUrl: 'https://basilico-app-restaurante.vercel.app/inicio',
-    codigoUrl: 'https://github.com/keilaaristimuno', // TODO: link al repo de Basílico
+    codigoUrl: 'https://github.com/keilaaristimuno',
     portada: { src: 'proyectos/basilico/inicio-cliente.png', descripcion: 'Pantalla de bienvenida del cliente en Basílico' },
     capturas: [
       { src: 'proyectos/basilico/total-pagar.png', descripcion: 'Cuenta con propina y total a pagar' },
@@ -79,8 +78,8 @@ export const PROYECTOS: Proyecto[] = [
       'Administración de películas y funciones, carga de imágenes y estadísticas para el dueño del cine.',
     stack: ['angular', 'supabase', 'firebase'],
     demoUrl: 'https://pantallamagica-25cb8.web.app/',
-    codigoUrl: 'https://github.com/keilaaristimuno', // TODO: link al repo del cine
-    capturas: [], // TODO: capturas del cine
+    codigoUrl: 'https://github.com/keilaaristimuno',
+    capturas: [],
     problema: 'Un cine necesitaba cargar su cartelera y sus funciones, y ver cómo le va.',
     queHice: [
       'ABM de películas y funciones con Angular.',

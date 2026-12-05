@@ -1,6 +1,6 @@
 /**
- * Ids de las tecnologías. Coinciden con el nombre del ícono SVG en public/iconos/ (Devicon).
- * Al ser un tipo "unión", TypeScript marca error si en un proyecto escribís 'angualr' por error.
+ * Identificadores de tecnologías. Coinciden con el nombre del ícono en `public/iconos/`.
+ * Al ser un tipo unión, un id mal escrito en un proyecto es un error de compilación.
  */
 export type TecnologiaId =
   | 'angular'
@@ -30,6 +30,6 @@ export interface Tecnologia {
   id: TecnologiaId;
   nombre: string;
   grupo: GrupoTecnologia;
-  /** true = la usé en un proyecto publicado (se resalta en rosa). */
+  /** `true` si se usó en un proyecto publicado; se muestra resaltada. */
   enProyectos: boolean;
 }

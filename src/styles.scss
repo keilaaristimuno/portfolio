@@ -1,5 +1,4 @@
-// Estilos globales: el orden importa.
-// 1) tokens (variables de color, fuentes y medidas), 2) base (reset y tipografía), 3) botones.
 @use 'styles/tokens';
 @use 'styles/base';
 @use 'styles/botones';
+@use 'styles/animaciones';

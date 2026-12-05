@@ -1,5 +1,5 @@
-// Botones globales: se usan en todas las secciones, por eso no van en un componente.
-// Uso: <a class="btn btn--primario">  /  <button class="btn btn--borde btn--chico">
+// Botones compartidos por toda la aplicación.
+// Uso: <a class="btn btn--primario">, <button class="btn btn--borde btn--chico">
 
 .btn {
   display: inline-flex;
@@ -28,7 +28,7 @@
   }
 }
 
-// Botón cuadrado solo con ícono (modo día/noche, menú hamburguesa).
+// Botón cuadrado que contiene solo un ícono.
 .btn-icono {
   display: grid;
   place-items: center;

@@ -1,5 +1,6 @@
 import { Perfil } from '../models/perfil.model';
 
+/** Datos personales y de presentación. */
 export const PERFIL: Perfil = {
   nombre: 'Keila Aristimuño',
   rol: 'Desarrolladora Full Stack',

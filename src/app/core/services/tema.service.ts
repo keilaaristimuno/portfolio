@@ -3,49 +3,55 @@ import { Injectable, afterNextRender, computed, inject, signal } from '@angular/
 
 export type Tema = 'light' | 'dark';
 
+/** Clave de localStorage donde se guarda el tema elegido. */
 const CLAVE = 'tema';
 
 /**
- * Maneja el modo día/noche.
- * - Guarda la elección en localStorage para recordarla en la próxima visita.
- * - Si la persona nunca eligió, respeta el modo de su sistema (prefers-color-scheme).
- * - Aplica el tema poniendo data-theme="light|dark" en <html>; los colores salen de _tokens.scss.
+ * Administra el modo día/noche de la aplicación.
+ *
+ * - Si el usuario eligió un tema, se guarda en localStorage y se respeta en las próximas visitas.
+ * - Si nunca eligió, se usa la preferencia del sistema operativo (`prefers-color-scheme`).
+ * - El tema se aplica con el atributo `data-theme` en `<html>`; los colores se definen en `_tokens.scss`.
  */
 @Injectable({ providedIn: 'root' })
 export class TemaService {
   private readonly document = inject(DOCUMENT);
 
   /**
-   * Tema actual. Arranca en 'light' tanto en el build como en el navegador, para que el HTML
-   * prerenderizado y el que arma Angular al hidratar coincidan (si no, Angular tira un error
-   * de hidratación porque el ícono sol/luna no es el mismo).
+   * Tema actual. Comienza en 'light' tanto en el prerender como en el navegador para que
+   * el HTML generado y el de la hidratación coincidan; la preferencia real se aplica después.
    */
   readonly tema = signal<Tema>('light');
+
+  /** `true` cuando el tema activo es el oscuro. */
   readonly esNoche = computed(() => this.tema() === 'dark');
 
   constructor() {
-    // afterNextRender corre SOLO en el navegador y DESPUÉS de hidratar.
-    // Ahí ya podemos leer localStorage y el modo del sistema sin romper nada.
+    // Solo se ejecuta en el navegador y luego de la hidratación.
     afterNextRender(() => this.tema.set(this.leerPreferencia()));
   }
 
+  /** Cambia entre día y noche, lo aplica al documento y lo guarda. */
   alternar(): void {
     const nuevo: Tema = this.esNoche() ? 'light' : 'dark';
     this.tema.set(nuevo);
     this.document.documentElement.setAttribute('data-theme', nuevo);
     try {
-      localStorage.setItem(CLAVE, nuevo); // solo se guarda cuando la persona elige
+      localStorage.setItem(CLAVE, nuevo);
     } catch {
-      // modo incógnito o almacenamiento bloqueado: funciona igual, solo no se recuerda
+      // Almacenamiento no disponible (modo incógnito o bloqueado): el cambio funciona sin persistir.
     }
   }
 
+  /**
+   * Devuelve el tema guardado o, si no hay, el del sistema operativo.
+   * `matchMedia` se verifica porque no existe en el entorno de tests (jsdom).
+   */
   private leerPreferencia(): Tema {
     try {
       const guardado = localStorage.getItem(CLAVE);
       if (guardado === 'light' || guardado === 'dark') return guardado;
     } catch {}
-    // matchMedia no existe en el entorno de tests (jsdom), por eso el chequeo.
     const sistemaOscuro =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-color-scheme: dark)').matches;

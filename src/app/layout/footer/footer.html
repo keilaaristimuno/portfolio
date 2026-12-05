@@ -1,0 +1,14 @@
+<footer class="footer">
+  <div class="wrap contenido">
+    <p>© {{ anio }} {{ perfil.nombre }}</p>
+    <ul class="redes">
+      <li><a [href]="perfil.githubUrl" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a [href]="perfil.linkedinUrl" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a [href]="'mailto:' + perfil.email">{{ perfil.email }}</a></li>
+    </ul>
+    <p class="hecho">
+      Hecho con Angular ·
+      <a [href]="repoUrl" target="_blank" rel="noopener">ver el código</a>
+    </p>
+  </div>
+</footer>

@@ -2,10 +2,7 @@ import { PROYECTOS } from './proyectos';
 import { TECNOLOGIAS } from './tecnologias';
 import { PERFIL } from './perfil';
 
-/**
- * Tests de los DATOS (no de la pantalla). Protegen contra errores de tipeo al sumar un proyecto.
- * Se corren con: ng test
- */
+/** Valida la consistencia de los datos del portfolio. */
 describe('Datos del portfolio', () => {
   it('cada proyecto tiene un id único', () => {
     const ids = PROYECTOS.map((p) => p.id);

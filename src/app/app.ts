@@ -1,22 +1,19 @@
 import { Component, inject } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-import { TemaService } from './core/services/tema.service';
-import { PERFIL } from './core/data/perfil';
-import { PROYECTOS } from './core/data/proyectos';
-import { TECNOLOGIAS } from './core/data/tecnologias';
+import { Header } from './layout/header/header';
+import { Footer } from './layout/footer/footer';
 
+/** Componente raíz: menú, página actual y pie. */
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet, Header, Footer],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly tema = inject(TemaService);
-  /** Solo para la página de prueba del paso 2. */
-  protected readonly colores = ['bg', 'surface', 'blush', 'petal', 'lilac', 'accent', 'fg', 'muted'];
-  /** Solo para la página de prueba del paso 3: muestra que los datos se leen bien. */
-  protected readonly perfil = PERFIL;
-  protected readonly proyectos = PROYECTOS;
-  protected readonly tecnologias = TECNOLOGIAS;
+  constructor() {
+    // Deja espacio para el menú fijo al navegar a una sección (#proyectos, #contacto...).
+    inject(ViewportScroller).setOffset([0, 72]);
+  }
 }

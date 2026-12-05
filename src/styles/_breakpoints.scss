@@ -1,0 +1,26 @@
+// Puntos de corte (mobile first): los estilos base son para celular y estos mixins
+// agregan cambios para pantallas más anchas.
+//
+// Uso: @use 'styles/breakpoints' as bp;
+//      .grilla { @include bp.desde-tablet { grid-template-columns: repeat(2, 1fr); } }
+
+$tablet: 640px;
+$compu: 960px;
+
+@mixin desde-tablet {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin desde-compu {
+  @media (min-width: $compu) {
+    @content;
+  }
+}
+
+@mixin solo-celular {
+  @media (max-width: ($compu - 0.02px)) {
+    @content;
+  }
+}

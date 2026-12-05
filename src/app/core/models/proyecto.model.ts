@@ -1,34 +1,36 @@
 import { TecnologiaId } from './tecnologia.model';
 
+/** Imagen de un proyecto. */
 export interface Captura {
-  /** Ruta dentro de public/, por ejemplo 'proyectos/lechuceria/feed.jpg'. */
+  /** Ruta dentro de `public/`, por ejemplo `proyectos/lechuceria/feed.jpg`. */
   src: string;
-  /** Texto alternativo y epígrafe: qué se ve en la captura. */
+  /** Texto alternativo y epígrafe. */
   descripcion: string;
 }
 
+/** Proyecto del portfolio: alimenta su tarjeta y su página de detalle (`/proyectos/:id`). */
 export interface Proyecto {
-  /** Se usa en la URL: /proyectos/lechuceria. Solo minúsculas y guiones. */
+  /** Identificador usado en la URL: minúsculas, números y guiones. */
   id: string;
   nombre: string;
   subtitulo: string;
-  /** Dónde se hizo: "Proyecto final · UTN", "Trabajo Final Integrador · equipo de 4". */
+  /** Contexto en que se desarrolló, por ejemplo "Proyecto final · UTN". */
   contexto: string;
   nota?: string;
   fecha?: string;
-  /** Una o dos oraciones para la tarjeta. */
+  /** Descripción breve para la tarjeta. */
   resumen: string;
   stack: TecnologiaId[];
   demoUrl: string;
   codigoUrl: string;
-  /** Captura principal de la tarjeta. Si no hay, la tarjeta muestra un fondo rayado. */
+  /** Imagen principal de la tarjeta. */
   portada?: Captura;
   capturas: Captura[];
-  // ---- Página "Cómo lo hice" ----
+  /** Problema que resuelve el proyecto. */
   problema: string;
   queHice: string[];
   decisiones: string[];
   aprendizaje: string;
-  /** true = aparece primero y más grande. */
+  /** Si es `true`, el proyecto se muestra primero y con más espacio. */
   destacado?: boolean;
 }

@@ -1,34 +1,16 @@
-// Estilos SOLO de la página de prueba del paso 2 (se borran en el paso 4).
-.prueba {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding-block: 64px;
-}
-.fila {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-.muestras {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 12px;
-}
-.muestra {
-  height: 80px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: flex-end;
-  padding: 8px;
-  span {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    background: var(--surface);
-    color: var(--fg);
-    border-radius: 6px;
-    padding: 1px 6px;
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  text-decoration: none;
+
+  &:focus {
+    top: 12px;
   }
 }

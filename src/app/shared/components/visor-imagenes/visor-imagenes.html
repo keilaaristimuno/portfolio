@@ -1,0 +1,33 @@
+<dialog
+  #dialogo
+  class="visor"
+  aria-label="Imagen ampliada"
+  (click)="alHacerClic($event)"
+  (keydown)="alPresionarTecla($event)"
+  (close)="indice.set(null)"
+>
+  @if (actual(); as imagen) {
+    <button class="visor__boton visor__cerrar" type="button" (click)="cerrar()" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+
+    @if (imagenes().length > 1) {
+      <button class="visor__boton visor__anterior" type="button" (click)="mover(-1)" aria-label="Imagen anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+      </button>
+      <button class="visor__boton visor__siguiente" type="button" (click)="mover(1)" aria-label="Imagen siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </button>
+    }
+
+    <figure class="visor__figura">
+      <img [src]="imagen.src" [alt]="imagen.descripcion" [width]="imagen.ancho" [height]="imagen.alto" />
+      <figcaption>
+        {{ imagen.descripcion }}
+        @if (imagenes().length > 1) {
+          <span>{{ indice()! + 1 }} / {{ imagenes().length }}</span>
+        }
+      </figcaption>
+    </figure>
+  }
+</dialog>

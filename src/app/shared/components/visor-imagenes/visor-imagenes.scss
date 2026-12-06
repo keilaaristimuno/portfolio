@@ -1,0 +1,128 @@
+// Ocupa toda la pantalla: el fondo oscuro es parte del diálogo,
+// así un clic fuera de la imagen tiene como destino el propio <dialog>.
+.visor {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 64px 16px 24px;
+  border: 0;
+  background: rgb(20 10 16 / 90%);
+  color: #fff;
+
+  &[open] {
+    display: grid;
+    place-items: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: aparecer-visor 0.2s ease-out;
+    }
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.visor__figura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  max-width: 100%;
+
+  img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 150px);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 45%);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    font-size: 0.92rem;
+    text-align: center;
+
+    span {
+      font-family: var(--font-mono);
+      opacity: 0.7;
+    }
+  }
+}
+
+.visor__boton {
+  position: fixed;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgb(255 255 255 / 25%);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.visor__cerrar {
+  top: 12px;
+  right: 12px;
+}
+
+// En celular las flechas van abajo, para no tapar la imagen.
+.visor__anterior,
+.visor__siguiente {
+  bottom: 16px;
+}
+
+.visor__anterior {
+  left: calc(50% - 56px);
+}
+
+.visor__siguiente {
+  right: calc(50% - 56px);
+}
+
+@media (min-width: 960px) {
+  .visor {
+    padding: 64px 88px 24px;
+  }
+
+  .visor__anterior,
+  .visor__siguiente {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .visor__anterior {
+    left: 20px;
+  }
+
+  .visor__siguiente {
+    right: 20px;
+  }
+}
+
+@keyframes aparecer-visor {
+  from {
+    opacity: 0;
+  }
+}

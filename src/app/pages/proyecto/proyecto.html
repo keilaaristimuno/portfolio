@@ -26,7 +26,7 @@
     <section class="galeria" aria-label="Capturas">
       @for (c of p.capturas; track c.src; let primera = $first) {
         <figure [class.galeria__item--vertical]="esVertical(c)">
-          <a [href]="c.src" target="_blank" rel="noopener" [attr.aria-label]="'Ver en grande: ' + c.descripcion">
+          <button class="galeria__abrir" type="button" (click)="visor.abrir($index)" [attr.aria-label]="'Ampliar: ' + c.descripcion">
             <img
               [src]="c.src"
               [alt]="c.descripcion"
@@ -34,11 +34,13 @@
               [height]="c.alto"
               [attr.loading]="primera ? null : 'lazy'"
             />
-          </a>
+          </button>
           <figcaption>{{ c.descripcion }}</figcaption>
         </figure>
       }
     </section>
+
+    <app-visor-imagenes #visor [imagenes]="p.capturas" />
   }
 
   <div class="caso">

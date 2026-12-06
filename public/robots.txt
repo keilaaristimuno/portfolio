@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keilaaristimuno.vercel.app/sitemap.xml

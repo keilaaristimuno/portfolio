@@ -18,12 +18,14 @@ export const PROYECTOS: Proyecto[] = [
     demoUrl: 'https://lechuceria-red-social-angular-opal.vercel.app',
     codigoUrl: 'https://github.com/keilaaristimuno/Lechuceria_redSocial',
     destacado: true,
-    portada: { src: '/proyectos/lechuceria/feed.webp', descripcion: 'Feed de publicaciones de Lechucería', ancho: 1280, alto: 720 },
+    portada: { src: '/proyectos/lechuceria/feed.webp', descripcion: 'Feed de publicaciones de Lechucería', ancho: 794, alto: 636 },
     capturas: [
-      { src: '/proyectos/lechuceria/feed.webp', descripcion: 'Feed de publicaciones', ancho: 1280, alto: 720 },
+      { src: '/proyectos/lechuceria/feed.webp', descripcion: 'Feed de publicaciones', ancho: 794, alto: 636 },
+      { src: '/proyectos/lechuceria/perfil.webp', descripcion: 'Perfil en modo día y modo noche', ancho: 1280, alto: 720 },
+      { src: '/proyectos/lechuceria/panel-usuarios.webp', descripcion: 'Panel de administración: alta, baja y habilitación de usuarios', ancho: 1227, alto: 639 },
       { src: '/proyectos/lechuceria/estadisticas.webp', descripcion: 'Estadísticas del administrador con Chart.js', ancho: 1280, alto: 720 },
       { src: '/proyectos/lechuceria/sombrero.webp', descripcion: 'Sombrero Seleccionador en el registro', ancho: 1280, alto: 720 },
-      { src: '/proyectos/lechuceria/celular.webp', descripcion: 'Versión para celular', ancho: 540, alto: 1169 },
+      { src: '/proyectos/lechuceria/celular.webp', descripcion: 'Versión para celular', ancho: 229, alto: 468 },
     ],
     problema:
       'El TP pedía una red social completa: registro, login, publicaciones con imágenes, comentarios, me gusta y un panel para administradores, con front y back separados y desplegados en la nube.',

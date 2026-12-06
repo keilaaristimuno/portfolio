@@ -18,11 +18,12 @@ export const PROYECTOS: Proyecto[] = [
     demoUrl: 'https://lechuceria-red-social-angular-opal.vercel.app',
     codigoUrl: 'https://github.com/keilaaristimuno/Lechuceria_redSocial',
     destacado: true,
-    portada: { src: 'proyectos/lechuceria/feed.jpg', descripcion: 'Feed de publicaciones de Lechucería' },
+    portada: { src: '/proyectos/lechuceria/feed.webp', descripcion: 'Feed de publicaciones de Lechucería', ancho: 1280, alto: 720 },
     capturas: [
-      { src: 'proyectos/lechuceria/feed.jpg', descripcion: 'Feed de publicaciones' },
-      { src: 'proyectos/lechuceria/estadisticas.jpg', descripcion: 'Estadísticas del administrador con Chart.js' },
-      { src: 'proyectos/lechuceria/sombrero.jpg', descripcion: 'Sombrero Seleccionador en el registro' },
+      { src: '/proyectos/lechuceria/feed.webp', descripcion: 'Feed de publicaciones', ancho: 1280, alto: 720 },
+      { src: '/proyectos/lechuceria/estadisticas.webp', descripcion: 'Estadísticas del administrador con Chart.js', ancho: 1280, alto: 720 },
+      { src: '/proyectos/lechuceria/sombrero.webp', descripcion: 'Sombrero Seleccionador en el registro', ancho: 1280, alto: 720 },
+      { src: '/proyectos/lechuceria/celular.webp', descripcion: 'Versión para celular', ancho: 540, alto: 1169 },
     ],
     problema:
       'El TP pedía una red social completa: registro, login, publicaciones con imágenes, comentarios, me gusta y un panel para administradores, con front y back separados y desplegados en la nube.',
@@ -51,12 +52,13 @@ export const PROYECTOS: Proyecto[] = [
       'El cliente escanea un QR, pide de la carta, el pedido llega a cocina en tiempo real, paga y deja una reseña.',
     stack: ['angular', 'ionic', 'supabase', 'typescript'],
     demoUrl: 'https://basilico-app-restaurante.vercel.app/inicio',
-    codigoUrl: 'https://github.com/keilaaristimuno',
-    portada: { src: 'proyectos/basilico/inicio-cliente.png', descripcion: 'Pantalla de bienvenida del cliente en Basílico' },
+    codigoUrl: 'https://github.com/keilaaristimuno/basilico-app-restaurante',
+    portada: { src: '/proyectos/basilico/inicio-cliente.webp', descripcion: 'Pantalla de bienvenida del cliente en Basílico', ancho: 298, alto: 533 },
     capturas: [
-      { src: 'proyectos/basilico/total-pagar.png', descripcion: 'Cuenta con propina y total a pagar' },
-      { src: 'proyectos/basilico/inicio-duenio.jpg', descripcion: 'Panel del dueño' },
-      { src: 'proyectos/basilico/alta-mesa.png', descripcion: 'Alta de mesa con foto' },
+      { src: '/proyectos/basilico/inicio-cliente.webp', descripcion: 'Bienvenida del cliente', ancho: 298, alto: 533 },
+      { src: '/proyectos/basilico/total-pagar.webp', descripcion: 'Cuenta con propina y total a pagar', ancho: 401, alto: 649 },
+      { src: '/proyectos/basilico/inicio-duenio.webp', descripcion: 'Panel del dueño', ancho: 540, alto: 1200 },
+      { src: '/proyectos/basilico/alta-mesa.webp', descripcion: 'Alta de mesa con foto', ancho: 278, alto: 470 },
     ],
     problema:
       'Un restaurante necesitaba ordenar el circuito completo desde el celular: ingreso con QR, pedido, cocina, pago y reseña.',
@@ -78,7 +80,7 @@ export const PROYECTOS: Proyecto[] = [
       'Administración de películas y funciones, carga de imágenes y estadísticas para el dueño del cine.',
     stack: ['angular', 'supabase', 'firebase'],
     demoUrl: 'https://pantallamagica-25cb8.web.app/',
-    codigoUrl: 'https://github.com/keilaaristimuno',
+    codigoUrl: 'https://github.com/keilaaristimuno/Cine-prograIV',
     capturas: [],
     problema: 'Un cine necesitaba cargar su cartelera y sus funciones, y ver cómo le va.',
     queHice: [
@@ -89,3 +91,8 @@ export const PROYECTOS: Proyecto[] = [
     aprendizaje: 'A manejar archivos e imágenes en la nube.',
   },
 ];
+
+/** Devuelve el proyecto con el id indicado, o `undefined` si no existe. */
+export function buscarProyecto(id: string | null | undefined): Proyecto | undefined {
+  return PROYECTOS.find((p) => p.id === id);
+}

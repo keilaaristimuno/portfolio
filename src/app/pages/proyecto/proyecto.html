@@ -1,0 +1,77 @@
+@let p = proyecto();
+
+<article class="wrap detalle">
+  <a class="volver" routerLink="/" fragment="proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+
+  <header class="cabecera">
+    <p class="meta">
+      <span>{{ p.contexto }}</span>
+      @if (p.nota) {
+        <span class="meta__nota">{{ p.nota }}</span>
+      }
+      @if (p.fecha) {
+        <span>{{ p.fecha }}</span>
+      }
+    </p>
+    <h1>{{ p.nombre }}</h1>
+    <p class="bajada">{{ p.subtitulo }}. {{ p.resumen }}</p>
+    <app-chips-stack [ids]="p.stack" />
+    <div class="enlaces">
+      <a class="btn btn--primario" [href]="p.demoUrl" target="_blank" rel="noopener">Probar la app</a>
+      <a class="btn btn--borde" [href]="p.codigoUrl" target="_blank" rel="noopener">Ver código</a>
+    </div>
+  </header>
+
+  @if (p.capturas.length) {
+    <section class="galeria" aria-label="Capturas">
+      @for (c of p.capturas; track c.src; let primera = $first) {
+        <figure [class.galeria__item--vertical]="esVertical(c)">
+          <a [href]="c.src" target="_blank" rel="noopener" [attr.aria-label]="'Ver en grande: ' + c.descripcion">
+            <img
+              [src]="c.src"
+              [alt]="c.descripcion"
+              [width]="c.ancho"
+              [height]="c.alto"
+              [attr.loading]="primera ? null : 'lazy'"
+            />
+          </a>
+          <figcaption>{{ c.descripcion }}</figcaption>
+        </figure>
+      }
+    </section>
+  }
+
+  <div class="caso">
+    <section>
+      <h2 class="etiqueta">El problema</h2>
+      <p>{{ p.problema }}</p>
+    </section>
+    <section>
+      <h2 class="etiqueta">Qué hice</h2>
+      <ul>
+        @for (item of p.queHice; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </section>
+    <section>
+      <h2 class="etiqueta">Decisiones que tomé</h2>
+      <ul>
+        @for (item of p.decisiones; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </section>
+    <section>
+      <h2 class="etiqueta">Qué aprendí</h2>
+      <p>{{ p.aprendizaje }}</p>
+    </section>
+  </div>
+
+  @if (siguiente().id !== p.id) {
+    <nav class="siguiente" aria-label="Otros proyectos">
+      <span>Siguiente proyecto</span>
+      <a [routerLink]="['/proyectos', siguiente().id]">{{ siguiente().nombre }} <span aria-hidden="true">→</span></a>
+    </nav>
+  }
+</article>

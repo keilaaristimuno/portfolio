@@ -1,0 +1,28 @@
+@use 'styles/breakpoints' as bp;
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 60ch;
+  margin-bottom: 32px;
+
+  p {
+    color: var(--muted);
+  }
+}
+
+// Celular: una columna. Tablet en adelante: dos columnas y el destacado ocupa la fila entera.
+.grilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+
+  @include bp.desde-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    app-tarjeta-proyecto.tarjeta--destacada {
+      grid-column: 1 / -1;
+    }
+  }
+}

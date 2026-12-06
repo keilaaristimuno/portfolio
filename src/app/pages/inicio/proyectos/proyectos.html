@@ -1,0 +1,13 @@
+<div class="wrap" appAparecer>
+  <header class="encabezado">
+    <span class="eyebrow">Proyectos</span>
+    <h2>Lo que construí</h2>
+    <p>Aplicaciones completas, publicadas y funcionando. Podés probarlas, ver el código o leer cómo las hice.</p>
+  </header>
+
+  <div class="grilla">
+    @for (p of proyectos; track p.id) {
+      <app-tarjeta-proyecto [proyecto]="p" />
+    }
+  </div>
+</div>

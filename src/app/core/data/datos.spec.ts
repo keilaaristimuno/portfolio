@@ -35,6 +35,17 @@ describe('Datos del portfolio', () => {
     expect(PROYECTOS.filter((p) => p.destacado).length).toBe(1);
   });
 
+  it('las imágenes de cada proyecto están en su carpeta y tienen dimensiones', () => {
+    for (const p of PROYECTOS) {
+      const imagenes = p.portada ? [p.portada, ...p.capturas] : p.capturas;
+      for (const img of imagenes) {
+        expect(img.src.startsWith(`/proyectos/${p.id}/`)).toBe(true);
+        expect(img.ancho).toBeGreaterThan(0);
+        expect(img.alto).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('el CV es un PDF', () => {
     expect(PERFIL.cvUrl.endsWith('.pdf')).toBe(true);
   });

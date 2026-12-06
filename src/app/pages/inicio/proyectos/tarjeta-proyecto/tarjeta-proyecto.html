@@ -1,0 +1,39 @@
+@let p = proyecto();
+
+<div class="tarjeta__imagen" [class.tarjeta__imagen--vertical]="portadaVertical()">
+  @if (p.portada; as portada) {
+    <img [src]="portada.src" [alt]="portada.descripcion" [width]="portada.ancho" [height]="portada.alto" loading="lazy" />
+  } @else {
+    <span class="tarjeta__sin-imagen" aria-hidden="true">{{ p.nombre }}</span>
+  }
+</div>
+
+<div class="tarjeta__cuerpo">
+  <p class="meta">
+    <span>{{ p.contexto }}</span>
+    @if (p.nota) {
+      <span class="meta__nota">{{ p.nota }}</span>
+    }
+    @if (p.fecha) {
+      <span>{{ p.fecha }}</span>
+    }
+  </p>
+
+  <h3>
+    {{ p.nombre }}
+    <small>{{ p.subtitulo }}</small>
+  </h3>
+
+  <p class="resumen">{{ p.resumen }}</p>
+
+  <app-chips-stack [ids]="p.stack" />
+
+  <div class="enlaces">
+    <a class="btn btn--primario btn--chico" [href]="p.demoUrl" target="_blank" rel="noopener">Probar la app</a>
+    <a class="btn btn--borde btn--chico" [href]="p.codigoUrl" target="_blank" rel="noopener">Ver código</a>
+  </div>
+
+  <a class="como" [routerLink]="['/proyectos', p.id]">
+    Cómo lo hice <span aria-hidden="true">→</span>
+  </a>
+</div>

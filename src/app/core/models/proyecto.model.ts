@@ -2,10 +2,13 @@ import { TecnologiaId } from './tecnologia.model';
 
 /** Imagen de un proyecto. */
 export interface Captura {
-  /** Ruta dentro de `public/`, por ejemplo `proyectos/lechuceria/feed.jpg`. */
+  /** Ruta absoluta desde `public/`, por ejemplo `/proyectos/lechuceria/feed.webp`. */
   src: string;
   /** Texto alternativo y epígrafe. */
   descripcion: string;
+  /** Ancho en píxeles; junto con `alto` reserva el espacio antes de que cargue la imagen. */
+  ancho: number;
+  alto: number;
 }
 
 /** Proyecto del portfolio: alimenta su tarjeta y su página de detalle (`/proyectos/:id`). */

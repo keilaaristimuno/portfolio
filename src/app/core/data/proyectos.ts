@@ -83,10 +83,15 @@ export const PROYECTOS: Proyecto[] = [
     stack: ['angular', 'supabase', 'firebase'],
     demoUrl: 'https://pantallamagica-25cb8.web.app/',
     codigoUrl: 'https://github.com/keilaaristimuno/Cine-prograIV',
-    capturas: [],
+    portada: { src: '/proyectos/pantalla-magica/candy.webp', descripcion: 'Catálogo del candy de Pantalla Mágica', ancho: 1038, alto: 627 },
+    capturas: [
+      { src: '/proyectos/pantalla-magica/inicio.webp', descripcion: 'Inicio con la película destacada en cartelera', ancho: 1506, alto: 632 },
+      { src: '/proyectos/pantalla-magica/candy.webp', descripcion: 'Catálogo del candy con búsqueda y filtros por categoría', ancho: 1038, alto: 627 },
+    ],
     problema: 'Un cine necesitaba cargar su cartelera y sus funciones, y ver cómo le va.',
     queHice: [
       'ABM de películas y funciones con Angular.',
+      'Catálogo del candy con búsqueda, filtros por categoría y botón para agregar productos.',
       'Carga de imágenes y estadísticas con Supabase, publicado en Firebase Hosting.',
     ],
     decisiones: ['Separar la vista del público de la del administrador.'],

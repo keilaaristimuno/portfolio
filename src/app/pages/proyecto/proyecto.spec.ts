@@ -29,8 +29,14 @@ describe('Proyecto (página de detalle)', () => {
   });
 
   it('no muestra galería si el proyecto no tiene capturas', async () => {
-    const sinCapturas = PROYECTOS.find((x) => x.capturas.length === 0)!;
-    const el = await crear(sinCapturas.id);
-    expect(el.querySelector('.galeria')).toBeNull();
+    const p = PROYECTOS[0] as { capturas: unknown[] };
+    const originales = p.capturas;
+    p.capturas = [];
+    try {
+      const el = await crear(PROYECTOS[0].id);
+      expect(el.querySelector('.galeria')).toBeNull();
+    } finally {
+      p.capturas = originales;
+    }
   });
 });

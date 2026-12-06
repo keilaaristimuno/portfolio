@@ -58,8 +58,8 @@ export const PERFIL: Perfil = {
     {
       tipo: 'Formación',
       periodo: 'Cursos',
-      titulo: 'Full Stack y Front-End (UTN.BA) · JavaScript (Coderhouse)',
-      lugar: 'UTN.BA · Coderhouse · IACI',
+      titulo: 'Full Stack y Front-End (UTN.BA) - JavaScript (Coderhouse)',
+      lugar: 'UTN.BA, Coderhouse, IACI',
       detalle: 'Inglés pre-intermedio (IACI).',
     },
   ],

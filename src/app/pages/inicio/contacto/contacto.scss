@@ -1,0 +1,250 @@
+@use 'styles/breakpoints' as bp;
+
+// Celular: todo apilado. Compu: texto a la izquierda y formulario a la derecha.
+.contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: clamp(20px, 5vw, 48px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, var(--blush), var(--lilac));
+
+  @include bp.desde-compu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 40px;
+  }
+}
+
+.lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+
+  .encabezado-seccion {
+    margin-bottom: 0;
+
+    p {
+      color: var(--fg);
+    }
+  }
+}
+
+.mail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .btn {
+    flex-shrink: 0;
+  }
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+  }
+
+  img {
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--tile);
+  }
+}
+
+form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+
+  > .btn {
+    align-self: flex-start;
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    &:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+  }
+
+  textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  &--invalido {
+    input,
+    textarea {
+      border-color: var(--err);
+    }
+  }
+
+  &__pie {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__error {
+    min-height: 1.3em;
+    color: var(--err);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  &__contador {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Campo para bots: fuera de la vista y fuera del orden de tabulación.
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+
+  &--ok {
+    align-items: flex-start;
+    background: color-mix(in srgb, var(--ok) 14%, var(--surface));
+
+    strong {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+    }
+  }
+
+  &--error {
+    display: block;
+    background: color-mix(in srgb, var(--err) 12%, var(--surface));
+    color: var(--fg);
+
+    a {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+// Aviso flotante abajo, al centro.
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(92vw, 460px);
+
+  &__caja {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 20%);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: subir 0.25s ease-out;
+    }
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

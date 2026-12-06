@@ -1,0 +1,108 @@
+<div class="wrap" appAparecer>
+  <div class="contacto">
+    <div class="lateral">
+      <header class="encabezado-seccion">
+        <span class="eyebrow">Contacto</span>
+        <h2>¿Hablamos?</h2>
+        <p>Si buscás a alguien para tu equipo o tenés un proyecto, escribime por acá o a mi mail.</p>
+      </header>
+
+      <div class="mail">
+        <span>{{ perfil.email }}</span>
+        <button class="btn btn--primario btn--chico" type="button" (click)="copiarEmail()">Copiar</button>
+      </div>
+
+      <ul class="redes">
+        <li>
+          <a [href]="perfil.linkedinUrl" target="_blank" rel="noopener">
+            <img src="/iconos/linkedin.svg" alt="" width="22" height="22" />LinkedIn
+          </a>
+        </li>
+        <li>
+          <a [href]="perfil.githubUrl" target="_blank" rel="noopener">
+            <img src="/iconos/github.svg" alt="" width="22" height="22" />GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+      @if (estado() === 'enviado') {
+        <div class="resultado resultado--ok" role="status">
+          <strong>¡Gracias por escribirme!</strong>
+          <span>Recibí tu mensaje y te respondo a la brevedad.</span>
+          <button class="btn btn--borde btn--chico" type="button" (click)="estado.set('inicial')">Enviar otro</button>
+        </div>
+      } @else {
+        <div class="campo" [class.campo--invalido]="error('nombre')">
+          <label for="contacto-nombre">Nombre</label>
+          <input
+            id="contacto-nombre"
+            formControlName="nombre"
+            autocomplete="name"
+            placeholder="¿Cómo te llamás?"
+            [attr.aria-invalid]="!!error('nombre')"
+            aria-describedby="contacto-nombre-error"
+          />
+          <span class="campo__error" id="contacto-nombre-error">{{ error('nombre') }}</span>
+        </div>
+
+        <div class="campo" [class.campo--invalido]="error('email')">
+          <label for="contacto-email">Tu mail</label>
+          <input
+            id="contacto-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="nombre@empresa.com"
+            [attr.aria-invalid]="!!error('email')"
+            aria-describedby="contacto-email-error"
+          />
+          <span class="campo__error" id="contacto-email-error">{{ error('email') }}</span>
+        </div>
+
+        <div class="campo" [class.campo--invalido]="error('mensaje')">
+          <label for="contacto-mensaje">Mensaje</label>
+          <textarea
+            id="contacto-mensaje"
+            formControlName="mensaje"
+            rows="5"
+            [attr.maxlength]="limiteMensaje"
+            placeholder="Contame sobre el puesto o el proyecto"
+            [attr.aria-invalid]="!!error('mensaje')"
+            aria-describedby="contacto-mensaje-error contacto-mensaje-contador"
+          ></textarea>
+          <div class="campo__pie">
+            <span class="campo__error" id="contacto-mensaje-error">{{ error('mensaje') }}</span>
+            <span class="campo__contador" id="contacto-mensaje-contador">{{ largoMensaje() }} / {{ limiteMensaje }}</span>
+          </div>
+        </div>
+
+        <div class="trampa" aria-hidden="true">
+          <label for="contacto-sitio">Sitio web</label>
+          <input id="contacto-sitio" formControlName="sitioWeb" tabindex="-1" autocomplete="off" />
+        </div>
+
+        @if (estado() === 'error') {
+          <p class="resultado resultado--error" role="alert">
+            No se pudo enviar el mensaje. Probá de nuevo o escribime a
+            <a [href]="'mailto:' + perfil.email">{{ perfil.email }}</a>.
+          </p>
+        }
+
+        <button class="btn btn--primario" type="submit" [disabled]="estado() === 'enviando'">
+          {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensaje' }}
+        </button>
+      }
+    </form>
+  </div>
+</div>
+
+<div class="aviso" role="status" aria-live="polite">
+  @if (aviso(); as texto) {
+    <div class="aviso__caja">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+      {{ texto }}
+    </div>
+  }
+</div>

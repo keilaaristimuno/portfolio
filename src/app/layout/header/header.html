@@ -2,7 +2,7 @@
   <div class="wrap barra">
     <a class="logo" routerLink="/" (click)="cerrarMenu()">
       <span class="logo__marca" aria-hidden="true">KA</span>
-      {{ perfil.nombre }}
+      <span class="logo__nombre">{{ perfil.nombre }}</span>
     </a>
 
     <nav id="menu-principal" class="menu" [class.menu--abierto]="menuAbierto()" aria-label="Secciones">

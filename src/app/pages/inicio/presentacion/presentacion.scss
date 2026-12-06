@@ -1,0 +1,177 @@
+@use 'styles/breakpoints' as bp;
+
+// Celular: texto arriba y foto abajo. Compu: dos columnas.
+// minmax(0, ...) evita que el contenido ensanche la columna más allá de la pantalla.
+.presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  padding-block: 48px 64px;
+
+  @include bp.desde-compu {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    padding-block: 72px;
+  }
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.saludo {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.bajada {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.chips,
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--blush);
+  font-size: 0.88rem;
+  font-weight: 700;
+
+  &--lila {
+    background: var(--lilac);
+  }
+}
+
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 var(--ok);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: latido 2s infinite;
+  }
+}
+
+@keyframes latido {
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--petal);
+  }
+
+  img {
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--tile);
+  }
+}
+
+// Foto con forma de arco y la insignia superpuesta.
+.foto {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 340px);
+  min-width: 0;
+
+  @include bp.desde-compu {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  &__marco {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 200px 200px 28px 28px;
+    background: linear-gradient(170deg, var(--petal), var(--blush) 55%, var(--lilac));
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+}
+
+.insignia {
+  position: absolute;
+  left: -12px;
+  bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 85%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 18%, transparent);
+  font-size: 0.85rem;
+
+  strong {
+    font-family: var(--font-display);
+  }
+
+  @include bp.solo-celular {
+    left: 8px;
+  }
+}

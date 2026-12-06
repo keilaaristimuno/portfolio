@@ -28,8 +28,15 @@
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
+  min-width: 0;
+
+  &__nombre {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   &__marca {
+    flex-shrink: 0;
     display: grid;
     place-items: center;
     width: 36px;
@@ -44,6 +51,7 @@
 
 .acciones {
   display: flex;
+  flex-shrink: 0;
   gap: 8px;
 }
 

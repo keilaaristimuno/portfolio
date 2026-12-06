@@ -1,0 +1,60 @@
+<div class="presentacion wrap">
+  <div class="texto">
+    <span class="saludo">Hola, soy {{ perfil.nombre.split(' ')[0] }}</span>
+
+    <h1>
+      {{ perfil.titular.texto }}
+      <em>{{ perfil.titular.destacado }}</em>
+    </h1>
+
+    <p class="bajada">{{ perfil.bajada }}</p>
+
+    <ul class="chips">
+      <li class="chip chip--disponible"><span class="punto" aria-hidden="true"></span>{{ perfil.disponibilidad }}</li>
+      <li class="chip chip--lila">{{ perfil.ubicacion }}</li>
+    </ul>
+
+    <div class="acciones">
+      <a class="btn btn--primario" [href]="perfil.cvUrl" [attr.download]="nombreDescargaCv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>
+        Descargar CV
+      </a>
+      <a class="btn btn--borde" [href]="perfil.cvUrl" target="_blank" rel="noopener">Ver CV</a>
+      <a class="btn btn--suave" routerLink="/" fragment="proyectos">Ver proyectos</a>
+    </div>
+
+    <ul class="redes">
+      <li>
+        <a [href]="perfil.githubUrl" target="_blank" rel="noopener">
+          <img src="/iconos/github.svg" alt="" width="26" height="26" />GitHub
+        </a>
+      </li>
+      <li>
+        <a [href]="perfil.linkedinUrl" target="_blank" rel="noopener">
+          <img src="/iconos/linkedin.svg" alt="" width="26" height="26" />LinkedIn
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <figure class="foto">
+    <div class="foto__marco">
+      <img
+        [src]="perfil.foto.src"
+        [srcset]="perfil.foto.srcChica + ' 480w, ' + perfil.foto.src + ' ' + perfil.foto.ancho + 'w'"
+        sizes="(min-width: 960px) 380px, 80vw"
+        [width]="perfil.foto.ancho"
+        [height]="perfil.foto.alto"
+        [alt]="perfil.foto.alt"
+        fetchpriority="high"
+      />
+    </div>
+    @if (perfil.foto.epigrafe) {
+      <figcaption>{{ perfil.foto.epigrafe }}</figcaption>
+    }
+    <div class="insignia">
+      <strong>{{ perfil.insignia.titulo }}</strong>
+      <span>{{ perfil.insignia.detalle }}</span>
+    </div>
+  </figure>
+</div>

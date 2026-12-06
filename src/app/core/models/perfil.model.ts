@@ -8,6 +8,19 @@ export interface EtapaRecorrido {
   detalle: string;
 }
 
+/** Foto de perfil. Las rutas son relativas a `public/`. */
+export interface FotoPerfil {
+  /** Versión grande, usada en pantallas anchas. */
+  src: string;
+  /** Versión reducida, usada en celulares. */
+  srcChica: string;
+  /** Dimensiones reales de `src`; evitan saltos de diseño mientras carga. */
+  ancho: number;
+  alto: number;
+  alt: string;
+  epigrafe?: string;
+}
+
 /** Datos personales y de presentación del portfolio. */
 export interface Perfil {
   nombre: string;
@@ -16,6 +29,9 @@ export interface Perfil {
   /** Titular principal. `destacado` se muestra resaltado a continuación de `texto`. */
   titular: { texto: string; destacado: string };
   bajada: string;
+  foto: FotoPerfil;
+  /** Logro destacado que acompaña la foto. */
+  insignia: { titulo: string; detalle: string };
   ubicacion: string;
   disponibilidad: string;
   email: string;

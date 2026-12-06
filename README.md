@@ -1,59 +1,76 @@
-# Portfolio
+# Portfolio · Keila Aristimuño
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+Portfolio personal de **Keila Aristimuño**, Desarrolladora Full Stack y Técnica Universitaria en Programación (UTN).
 
-## Development server
+**🔗 Sitio publicado: [keilaaristimuno.vercel.app](https://keilaaristimuno.vercel.app)**
 
-To start a local development server, run:
+![Vista previa del portfolio](public/og/portfolio-v2.jpg)
 
-```bash
-ng serve
+## Contenido
+
+- **Presentación** con CV para ver o descargar.
+- **Proyectos** con demo, código y una página de detalle por proyecto (`/proyectos/:id`) con galería de capturas.
+- **Tecnologías** agrupadas por área, resaltando las usadas en proyectos publicados.
+- **Sobre mí y recorrido** en una línea de tiempo.
+- **Contacto** con formulario validado y botón para copiar el mail.
+
+### Proyectos incluidos
+
+| Proyecto | Descripción | Stack | Links |
+|---|---|---|---|
+| Lechucería | Red social full stack (proyecto final UTN) | Angular, NestJS, MongoDB | [Demo](https://lechuceria-red-social-angular-opal.vercel.app) · [Código](https://github.com/keilaaristimuno/Lechuceria_redSocial) |
+| Basílico | App para restaurante con pedidos en tiempo real | Angular, Ionic, Supabase | [Demo](https://basilico-app-restaurante.vercel.app/inicio) · [Código](https://github.com/keilaaristimuno/basilico-app-restaurante) |
+| Pantalla Mágica | Gestión de cine: películas, funciones y candy | Angular, Supabase, Firebase | [Demo](https://pantallamagica-25cb8.web.app/) · [Código](https://github.com/keilaaristimuno/Cine-prograIV) |
+
+## Tecnologías
+
+- **Angular 22** con componentes standalone, signals, control flow (`@if`, `@for`) y formularios reactivos.
+- **Prerender (SSG)**: cada página se genera como HTML estático al compilar, para una carga rápida y buen SEO.
+- **SCSS** mobile first con tokens de diseño y modo día/noche.
+- **Vitest** para tests unitarios.
+- **EmailJS** para el envío del formulario de contacto.
+- **Vercel** para el despliegue continuo desde `main`.
+
+## Características técnicas
+
+- **Responsive**: celular, tablet y escritorio, con breakpoints centralizados.
+- **Accesibilidad**: navegación con teclado, atributos `aria-*`, contraste adecuado y respeto de `prefers-reduced-motion`.
+- **Modo día/noche** que recuerda la preferencia, sin parpadeo al cargar.
+- **Menú que sigue la sección visible** (*scroll spy*) con `IntersectionObserver`.
+- **Visor de imágenes** con `<dialog>`: se cierra con la X, con Escape o tocando afuera, y se navega con las flechas.
+- **Formulario de contacto** con validaciones, estados de envío y campo trampa contra spam.
+- **SEO y Open Graph**: título, descripción e imagen por página para buscadores y redes sociales; `sitemap.xml` y `robots.txt`.
+- **Datos separados de la vista**: los proyectos, el perfil y las tecnologías están en archivos tipados; sumar un proyecto es sumar un objeto.
+
+## Estructura
+
+```
+src/app/
+├── core/
+│   ├── data/        Perfil, proyectos, tecnologías y configuración del sitio
+│   ├── models/      Interfaces de los datos
+│   ├── services/    Tema, SEO, sección activa y envío de contacto
+│   └── guards/      Validación de la ruta de cada proyecto
+├── layout/          Header y footer
+├── pages/
+│   ├── inicio/      Presentación, proyectos, tecnologías, recorrido y contacto
+│   └── proyecto/    Página de detalle de cada proyecto
+└── shared/          Componentes y directivas reutilizables
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Ejecutar en local
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Desarrollado con **Node.js 24**.
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
+npm test           # tests unitarios
+npm run build      # genera el sitio en dist/portfolio/browser
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Contacto
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **LinkedIn:** [keila-aristimuño](https://www.linkedin.com/in/keila-aristimu%C3%B1o)
+- **GitHub:** [keilaaristimuno](https://github.com/keilaaristimuno)
+- **Mail:** keilasol930@gmail.com

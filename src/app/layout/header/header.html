@@ -12,8 +12,8 @@
             <a
               routerLink="/"
               [fragment]="e.seccion"
-              routerLinkActive="activo"
-              [routerLinkActiveOptions]="opcionesActivo"
+              [class.activo]="seccionActiva() === e.seccion"
+              [attr.aria-current]="seccionActiva() === e.seccion ? 'location' : null"
               (click)="cerrarMenu()"
               >{{ e.texto }}</a
             >

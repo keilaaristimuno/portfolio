@@ -1,0 +1,97 @@
+@use 'styles/breakpoints' as bp;
+
+.leyenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+
+  i {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--petal);
+    border-radius: 4px;
+    background: var(--blush);
+  }
+}
+
+// Celular: un grupo debajo del otro. Tablet en adelante: dos por fila.
+.grupos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+
+  @include bp.desde-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+
+  &.usada {
+    border-color: var(--petal);
+    background: var(--blush);
+  }
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  // Solo en dispositivos con mouse: en pantallas táctiles el hover queda "pegado" al tocar.
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  img {
+    width: 40px;
+    height: 40px;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--tile);
+  }
+}

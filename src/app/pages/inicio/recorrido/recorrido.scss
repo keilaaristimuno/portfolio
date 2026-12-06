@@ -1,0 +1,111 @@
+@use 'styles/breakpoints' as bp;
+
+// Celular: texto arriba y línea de tiempo abajo. Compu: dos columnas.
+.recorrido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+
+  @include bp.desde-compu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 56px;
+  }
+}
+
+.sobre-mi {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 60ch;
+
+  .encabezado-seccion {
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 1.05rem;
+  }
+}
+
+// Línea de tiempo: una línea vertical con un punto por etapa.
+.linea {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--petal);
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: -27px;
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      background: var(--lilac);
+      box-shadow: 0 0 0 1px var(--petal);
+    }
+  }
+
+  .linea__item--experiencia::before {
+    background: var(--accent);
+  }
+}
+
+.periodo {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tipo {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+.lugar {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.linea p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}

@@ -9,6 +9,13 @@
   }
 }
 
-.proyectos {
+// Sección con contenido propio.
+.bloque {
   padding-block: 64px;
+
+  // Franja de color que separa visualmente una sección de las vecinas.
+  &--banda {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
 }

@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { SeccionActivaService } from '../../core/services/seccion-activa.service';
 import { TemaService } from '../../core/services/tema.service';
 import { PERFIL } from '../../core/data/perfil';
 
@@ -17,7 +18,7 @@ interface Enlace {
  */
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   host: {
@@ -35,13 +36,8 @@ export class Header {
     { texto: 'Contacto', seccion: 'contacto' },
   ];
 
-  /** Considera activo un link solo si coinciden la ruta y el fragmento (`/#proyectos`). */
-  protected readonly opcionesActivo: IsActiveMatchOptions = {
-    paths: 'exact',
-    fragment: 'exact',
-    queryParams: 'ignored',
-    matrixParams: 'ignored',
-  };
+  /** Sección visible en el inicio; su link se resalta en el menú. */
+  protected readonly seccionActiva = inject(SeccionActivaService).actual;
 
   /** Estado del menú desplegable en pantallas chicas. */
   protected readonly menuAbierto = signal(false);

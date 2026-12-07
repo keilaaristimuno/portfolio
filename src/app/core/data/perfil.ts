@@ -9,7 +9,7 @@ export const PERFIL: Perfil = {
     destacado: 'del front en Angular a la API en NestJS.',
   },
   bajada:
-    'Técnica Universitaria en Programación (UTN). Trabajé dos años en la infraestructura de Banco Nación, y desde hace años ayudo a gestionar un negocio familiar. Por eso entiendo lo que una pyme necesita de un sistema.',
+    'Técnica Universitaria en Programación (UTN), con muchas ganas de sumarme a un equipo y crecer como desarrolladora. Vengo de dos años en la infraestructura de Banco Nación y de ayudar a gestionar un negocio familiar: sé lo que una pyme necesita de un sistema.',
   foto: {
     src: '/perfil/keila.webp',
     srcChica: '/perfil/keila-480.webp',
@@ -29,8 +29,10 @@ export const PERFIL: Perfil = {
   linkedinUrl: 'https://www.linkedin.com/in/keila-aristimu%C3%B1o',
   cvUrl: '/cv/CV_Keila_Aristimuno.pdf',
   sobreMi: [
-    'Antes de la tecnicatura estudié Biotecnología, y de ahí me quedó la costumbre de probar, medir y documentar. En Banco Nación aprendí a trabajar sobre sistemas críticos sin cortar el servicio. En el negocio familiar veo todos los días qué le sirve a un cliente y qué no.',
-    'Busco mi primer puesto como desarrolladora en un equipo donde pueda aportar desde el primer día y seguir aprendiendo.',
+    'Cuando me propongo algo, voy a fondo. Quiero hacer las cosas lo mejor posible, no para competir con nadie sino por mí. Soy exigente conmigo: si me equivoco me molesta, pero lo resuelvo enseguida y me quedo con lo que aprendí.',
+    'En Banco Nación trabajé dos años en el equipo de infraestructura, sobre sistemas críticos que no podían dejar de funcionar. Ahí aprendí a trabajar en equipo, a comunicarme con claridad y, sobre todo, a escuchar. Mis compañeros y mis jefes destacaban mi compromiso y la calidad de mi trabajo.',
+    'Antes de la tecnicatura estudié Biotecnología, y de ahí me quedó la costumbre de probar, medir y documentar. En el negocio familiar veo todos los días qué le sirve a un cliente y qué no.',
+    'Hoy busco mi primera oportunidad como desarrolladora, en una empresa o pyme que me dé el lugar para ganar experiencia. Tengo muchas ganas de demostrar todo esto en un equipo real, aportando desde el primer día.',
   ],
   recorrido: [
     {
@@ -59,8 +61,15 @@ export const PERFIL: Perfil = {
       tipo: 'Formación',
       periodo: 'Cursos',
       titulo: 'Full Stack y Front-End (UTN.BA) - JavaScript (Coderhouse)',
-      lugar: 'UTN.BA, Coderhouse, IACI',
-      detalle: 'Inglés pre-intermedio (IACI).',
+      lugar: 'UTN.BA, Coderhouse',
+      detalle: 'Cursos complementarios de desarrollo web.',
+    },
+    {
+      tipo: 'Formación',
+      periodo: 'En curso',
+      titulo: 'Inglés',
+      lugar: 'IACI',
+      detalle: 'Nivel pre-intermedio, cursando actualmente.',
     },
   ],
 };

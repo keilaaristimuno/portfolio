@@ -9,7 +9,7 @@ export const PERFIL: Perfil = {
     destacado: 'del front en Angular a la API en NestJS.',
   },
   bajada:
-    'Técnica Universitaria en Programación (UTN), con muchas ganas de sumarme a un equipo y crecer como desarrolladora. Vengo de dos años en la infraestructura de Banco Nación y de ayudar a gestionar un negocio familiar: sé lo que una pyme necesita de un sistema.',
+    'Técnica Universitaria en Programación (UTN). Trabajé dos años en el área de infraestructura del Banco Nación y colaboro en la gestión de un negocio familiar, donde aprendí qué necesita una pyme de un sistema en su día a día. Busco sumarme a un equipo de desarrollo para aportar esa mirada práctica y seguir creciendo como desarrolladora.',
   foto: {
     src: '/perfil/keila.webp',
     srcChica: '/perfil/keila-480.webp',

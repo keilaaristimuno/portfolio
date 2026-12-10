@@ -45,10 +45,10 @@ export const PERFIL: Perfil = {
     {
       tipo: 'Experiencia',
       periodo: '2024 – 2026',
-      titulo: 'Técnica N2, Implementaciones e Instalaciones',
+      titulo: 'Técnica N2, Implementación e Instalaciones',
       lugar: 'Banco de la Nación Argentina',
       detalle:
-        'Implementación de enlaces y equipos de red, migración SD-WAN de más de 300 sucursales y pruebas en la red de cajeros.',
+        'Implementación de enlaces y equipos de red, migración SD-WAN de más de 700 sucursales y pruebas en la red de cajeros.',
     },
     {
       tipo: 'Experiencia',

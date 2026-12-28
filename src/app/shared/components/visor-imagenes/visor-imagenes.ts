@@ -1,5 +1,6 @@
-import { Component, ElementRef, computed, input, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Captura } from '../../../core/models/proyecto.model';
+import { IdiomaService } from '../../../core/services/idioma.service';
 
 /**
  * Visor de imágenes a pantalla completa sobre la misma página.
@@ -14,6 +15,8 @@ import { Captura } from '../../../core/models/proyecto.model';
 })
 export class VisorImagenes {
   readonly imagenes = input.required<Captura[]>();
+
+  protected readonly textos = inject(IdiomaService).textos;
 
   private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
 

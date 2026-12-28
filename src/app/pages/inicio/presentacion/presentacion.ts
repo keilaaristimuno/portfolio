@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PERFIL } from '../../../core/data/perfil';
+import { IdiomaService } from '../../../core/services/idioma.service';
 
 /**
  * Primera sección del inicio: titular, presentación, disponibilidad,
@@ -13,7 +13,9 @@ import { PERFIL } from '../../../core/data/perfil';
   styleUrl: './presentacion.scss',
 })
 export class Presentacion {
-  protected readonly perfil = PERFIL;
+  protected readonly idioma = inject(IdiomaService);
+  protected readonly textos = this.idioma.textos;
+  protected readonly perfil = this.idioma.perfil;
 
   /** Nombre con el que se descarga el CV, independiente del nombre del archivo en el servidor. */
   protected readonly nombreDescargaCv = 'CV_Keila_Aristimuno.pdf';

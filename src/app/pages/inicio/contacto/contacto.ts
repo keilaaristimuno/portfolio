@@ -3,31 +3,14 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { map } from 'rxjs';
 import { PERFIL } from '../../../core/data/perfil';
+import { CampoContacto } from '../../../core/i18n/textos';
+import { IdiomaService } from '../../../core/services/idioma.service';
 import { ContactoService } from '../../../core/services/contacto.service';
 import { Aparecer } from '../../../shared/directives/aparecer';
 
 /** Mail con usuario, arroba, dominio y una extensión de al menos dos letras. */
 const PATRON_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Mensajes de error por campo y por validador. */
-const ERRORES: Record<CampoVisible, Record<string, string>> = {
-  nombre: {
-    required: 'Escribí tu nombre.',
-    minlength: 'Tiene que tener al menos 2 letras.',
-    maxlength: 'Es demasiado largo.',
-  },
-  email: {
-    required: 'Escribí tu mail.',
-    pattern: 'Revisá el mail: parece incompleto.',
-  },
-  mensaje: {
-    required: 'Escribí un mensaje.',
-    minlength: 'Contame un poco más (mínimo 10 caracteres).',
-    maxlength: 'El mensaje supera los 1000 caracteres.',
-  },
-};
-
-type CampoVisible = 'nombre' | 'email' | 'mensaje';
 
 /** Estado del envío del formulario. */
 type EstadoEnvio = 'inicial' | 'enviando' | 'enviado' | 'error';
@@ -45,6 +28,8 @@ type EstadoEnvio = 'inicial' | 'enviando' | 'enviado' | 'error';
 export class Contacto {
   private readonly contacto = inject(ContactoService);
   private readonly elemento = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  protected readonly textos = inject(IdiomaService).textos;
 
   protected readonly perfil = PERFIL;
   protected readonly limiteMensaje = 1000;
@@ -74,13 +59,14 @@ export class Contacto {
   }
 
   /** Devuelve el error a mostrar en un campo, o `null` si es válido o todavía no se tocó. */
-  protected error(campo: CampoVisible): string | null {
+  protected error(campo: CampoContacto): string | null {
     const control = this.formulario.controls[campo];
     if (!control.errors || !control.touched) {
       return null;
     }
     const clave = Object.keys(control.errors)[0];
-    return ERRORES[campo][clave] ?? 'Revisá este campo.';
+    const textos = this.textos().contacto;
+    return textos.errores[campo][clave] ?? textos.errorGenerico;
   }
 
   /** Valida y envía el formulario. Si hay errores, los muestra y enfoca el primer campo inválido. */
@@ -115,9 +101,9 @@ export class Contacto {
   protected async copiarEmail(): Promise<void> {
     try {
       await navigator.clipboard.writeText(this.perfil.email);
-      this.mostrarAviso('Mail copiado al portapapeles');
+      this.mostrarAviso(this.textos().contacto.copiado);
     } catch {
-      this.mostrarAviso(`No se pudo copiar. Mi mail es ${this.perfil.email}`);
+      this.mostrarAviso(`${this.textos().contacto.noCopiado} ${this.perfil.email}`);
     }
   }
 
@@ -129,7 +115,7 @@ export class Contacto {
   }
 
   private enfocarPrimerError(): void {
-    const campos: CampoVisible[] = ['nombre', 'email', 'mensaje'];
+    const campos: CampoContacto[] = ['nombre', 'email', 'mensaje'];
     const primero = campos.find((c) => this.formulario.controls[c].invalid);
     this.elemento.nativeElement.querySelector<HTMLElement>(`#contacto-${primero}`)?.focus();
   }

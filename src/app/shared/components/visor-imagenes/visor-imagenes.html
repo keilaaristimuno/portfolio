@@ -1,21 +1,21 @@
 <dialog
   #dialogo
   class="visor"
-  aria-label="Imagen ampliada"
+  [attr.aria-label]="textos().visor.titulo"
   (click)="alHacerClic($event)"
   (keydown)="alPresionarTecla($event)"
   (close)="indice.set(null)"
 >
   @if (actual(); as imagen) {
-    <button class="visor__boton visor__cerrar" type="button" (click)="cerrar()" aria-label="Cerrar">
+    <button class="visor__boton visor__cerrar" type="button" (click)="cerrar()" [attr.aria-label]="textos().visor.cerrar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
     </button>
 
     @if (imagenes().length > 1) {
-      <button class="visor__boton visor__anterior" type="button" (click)="mover(-1)" aria-label="Imagen anterior">
+      <button class="visor__boton visor__anterior" type="button" (click)="mover(-1)" [attr.aria-label]="textos().visor.anterior">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
       </button>
-      <button class="visor__boton visor__siguiente" type="button" (click)="mover(1)" aria-label="Imagen siguiente">
+      <button class="visor__boton visor__siguiente" type="button" (click)="mover(1)" [attr.aria-label]="textos().visor.siguiente">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
       </button>
     }

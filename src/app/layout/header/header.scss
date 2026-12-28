@@ -163,3 +163,11 @@
     animation: none;
   }
 }
+
+// Botón de idioma: muestra la sigla del idioma al que se cambia, con el mismo tamaño que los botones de ícono.
+.idioma {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}

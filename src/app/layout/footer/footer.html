@@ -7,8 +7,8 @@
       <li><a [href]="'mailto:' + perfil.email">{{ perfil.email }}</a></li>
     </ul>
     <p class="hecho">
-      Hecho con Angular ·
-      <a [href]="repoUrl" target="_blank" rel="noopener">ver el código</a>
+      {{ textos().footer.hechoCon }} ·
+      <a [href]="repoUrl" target="_blank" rel="noopener">{{ textos().footer.verCodigo }}</a>
     </p>
   </div>
 </footer>

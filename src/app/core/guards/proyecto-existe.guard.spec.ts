@@ -3,10 +3,11 @@ import { ActivatedRouteSnapshot, convertToParamMap, provideRouter, RouterStateSn
 import { proyectoExisteGuard } from './proyecto-existe.guard';
 
 describe('proyectoExisteGuard', () => {
-  function ejecutar(id: string) {
+  function ejecutar(id: string, url = `/proyectos/${id}`) {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const ruta = { paramMap: convertToParamMap({ id }) } as ActivatedRouteSnapshot;
-    return TestBed.runInInjectionContext(() => proyectoExisteGuard(ruta, {} as RouterStateSnapshot));
+    const estado = { url } as RouterStateSnapshot;
+    return TestBed.runInInjectionContext(() => proyectoExisteGuard(ruta, estado));
   }
 
   it('deja pasar si el proyecto existe', () => {
@@ -16,5 +17,10 @@ describe('proyectoExisteGuard', () => {
   it('redirige a la sección de proyectos si no existe', () => {
     const resultado = ejecutar('no-existe') as UrlTree;
     expect(resultado.toString()).toBe('/#proyectos');
+  });
+
+  it('redirige dentro del mismo idioma', () => {
+    const resultado = ejecutar('no-existe', '/en/proyectos/no-existe') as UrlTree;
+    expect(resultado.toString()).toBe('/en#proyectos');
   });
 });

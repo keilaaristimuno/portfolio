@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { PROYECTOS } from '../../../core/data/proyectos';
+import { Component, computed, inject } from '@angular/core';
+import { IdiomaService } from '../../../core/services/idioma.service';
 import { Aparecer } from '../../../shared/directives/aparecer';
 import { TarjetaProyecto } from './tarjeta-proyecto/tarjeta-proyecto';
 
@@ -11,7 +11,10 @@ import { TarjetaProyecto } from './tarjeta-proyecto/tarjeta-proyecto';
   styleUrl: './proyectos.scss',
 })
 export class Proyectos {
-  protected readonly proyectos = [...PROYECTOS].sort(
-    (a, b) => Number(!!b.destacado) - Number(!!a.destacado),
+  private readonly idioma = inject(IdiomaService);
+  protected readonly textos = this.idioma.textos;
+
+  protected readonly proyectos = computed(() =>
+    [...this.idioma.proyectos()].sort((a, b) => Number(!!b.destacado) - Number(!!a.destacado)),
   );
 }

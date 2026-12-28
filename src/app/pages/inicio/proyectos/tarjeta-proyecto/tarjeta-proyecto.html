@@ -29,11 +29,11 @@
   <app-chips-stack [ids]="p.stack" />
 
   <div class="enlaces">
-    <a class="btn btn--primario btn--chico" [href]="p.demoUrl" target="_blank" rel="noopener">Probar la app</a>
-    <a class="btn btn--borde btn--chico" [href]="p.codigoUrl" target="_blank" rel="noopener">Ver código</a>
+    <a class="btn btn--primario btn--chico" [href]="p.demoUrl" target="_blank" rel="noopener">{{ textos().proyectos.probarApp }}</a>
+    <a class="btn btn--borde btn--chico" [href]="p.codigoUrl" target="_blank" rel="noopener">{{ textos().proyectos.verCodigo }}</a>
   </div>
 
-  <a class="como" [routerLink]="['/proyectos', p.id]">
-    Cómo lo hice <span aria-hidden="true">→</span>
+  <a class="como" [routerLink]="idioma.ruta('/proyectos/' + p.id)">
+    {{ textos().proyectos.comoLoHice }} <span aria-hidden="true">→</span>
   </a>
 </div>

@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PERFIL } from '../../core/data/perfil';
-import { buscarProyecto, PROYECTOS } from '../../core/data/proyectos';
+import { IdiomaService } from '../../core/services/idioma.service';
 import { SeoService } from '../../core/services/seo.service';
 import { Captura } from '../../core/models/proyecto.model';
 import { ChipsStack } from '../../shared/components/chips-stack/chips-stack';
@@ -21,13 +21,17 @@ export class Proyecto {
   /** Parámetro `:id` de la ruta, enlazado con `withComponentInputBinding`. */
   readonly id = input.required<string>();
 
+  protected readonly idioma = inject(IdiomaService);
+  protected readonly textos = this.idioma.textos;
+
   /** El guard de la ruta garantiza que el proyecto existe. */
-  protected readonly proyecto = computed(() => buscarProyecto(this.id())!);
+  protected readonly proyecto = computed(() => this.idioma.proyecto(this.id())!);
 
   /** Proyecto que sigue en la lista; después del último vuelve al primero. */
   protected readonly siguiente = computed(() => {
-    const i = PROYECTOS.findIndex((p) => p.id === this.id());
-    return PROYECTOS[(i + 1) % PROYECTOS.length];
+    const proyectos = this.idioma.proyectos();
+    const i = proyectos.findIndex((p) => p.id === this.id());
+    return proyectos[(i + 1) % proyectos.length];
   });
 
   constructor() {

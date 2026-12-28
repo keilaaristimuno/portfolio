@@ -1,21 +1,21 @@
 <div class="wrap" appAparecer>
   <header class="encabezado-seccion">
-    <span class="eyebrow">Tecnologías</span>
-    <h2>Con qué trabajo</h2>
-    <p class="leyenda"><i aria-hidden="true"></i>En rosa, las que usé en proyectos publicados.</p>
+    <span class="eyebrow">{{ textos().tecnologias.eyebrow }}</span>
+    <h2>{{ textos().tecnologias.titulo }}</h2>
+    <p class="leyenda"><i aria-hidden="true"></i>{{ textos().tecnologias.leyenda }}</p>
   </header>
 
   <div class="grupos">
     @for (g of grupos; track g.nombre) {
       <section class="grupo">
-        <h3>{{ g.nombre }}</h3>
+        <h3>{{ textos().tecnologias.grupos[g.nombre] }}</h3>
         <ul>
           @for (t of g.tecnologias; track t.id) {
             <li [class.usada]="t.enProyectos">
               <img [src]="'/iconos/' + t.id + '.svg'" alt="" width="40" height="40" loading="lazy" />
               {{ t.nombre }}
               @if (t.enProyectos) {
-                <span class="visualmente-oculto">(usada en proyectos)</span>
+                <span class="visualmente-oculto">{{ textos().tecnologias.usada }}</span>
               }
             </li>
           }

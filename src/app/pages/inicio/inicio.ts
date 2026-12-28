@@ -1,6 +1,6 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
-import { PERFIL } from '../../core/data/perfil';
 import { SITIO } from '../../core/data/sitio';
+import { IdiomaService } from '../../core/services/idioma.service';
 import { SeccionActivaService } from '../../core/services/seccion-activa.service';
 import { SeoService } from '../../core/services/seo.service';
 import { Contacto } from './contacto/contacto';
@@ -25,9 +25,11 @@ export class Inicio {
     const seccionActiva = inject(SeccionActivaService);
     const destroyRef = inject(DestroyRef);
 
+    const idioma = inject(IdiomaService);
+    const perfil = idioma.perfil();
     inject(SeoService).actualizar({
-      titulo: `${PERFIL.nombre} · ${PERFIL.rol}`,
-      descripcion: SITIO.descripcion,
+      titulo: `${perfil.nombre} · ${perfil.rol}`,
+      descripcion: SITIO.descripcion[idioma.idioma()],
       ruta: '/',
     });
 

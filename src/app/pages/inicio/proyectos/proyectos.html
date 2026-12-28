@@ -1,12 +1,12 @@
 <div class="wrap" appAparecer>
   <header class="encabezado-seccion">
-    <span class="eyebrow">Proyectos</span>
-    <h2>Lo que construí</h2>
-    <p>Aplicaciones completas, publicadas y funcionando. Podés probarlas, ver el código o leer cómo las hice.</p>
+    <span class="eyebrow">{{ textos().proyectos.eyebrow }}</span>
+    <h2>{{ textos().proyectos.titulo }}</h2>
+    <p>{{ textos().proyectos.bajada }}</p>
   </header>
 
   <div class="grilla">
-    @for (p of proyectos; track p.id) {
+    @for (p of proyectos(); track p.id) {
       <app-tarjeta-proyecto [proyecto]="p" />
     }
   </div>

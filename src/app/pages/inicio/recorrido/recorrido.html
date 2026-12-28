@@ -1,19 +1,19 @@
 <div class="wrap recorrido" appAparecer>
   <div class="sobre-mi">
     <header class="encabezado-seccion">
-      <span class="eyebrow">Recorrido</span>
-      <h2>Sobre mí</h2>
+      <span class="eyebrow">{{ textos().recorrido.eyebrow }}</span>
+      <h2>{{ textos().recorrido.titulo }}</h2>
     </header>
-    @for (parrafo of perfil.sobreMi; track $index) {
+    @for (parrafo of perfil().sobreMi; track $index) {
       <p>{{ parrafo }}</p>
     }
   </div>
 
   <ol class="linea">
-    @for (etapa of perfil.recorrido; track etapa.titulo) {
+    @for (etapa of perfil().recorrido; track etapa.titulo) {
       <li [class.linea__item--experiencia]="etapa.tipo === 'Experiencia'">
         <span class="periodo">{{ etapa.periodo }}</span>
-        <span class="tipo">{{ etapa.tipo }}</span>
+        <span class="tipo">{{ textos().recorrido.tipos[etapa.tipo] }}</span>
         <h3>{{ etapa.titulo }}</h3>
         <span class="lugar">{{ etapa.lugar }}</span>
         <p>{{ etapa.detalle }}</p>

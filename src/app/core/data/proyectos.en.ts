@@ -78,23 +78,37 @@ export const TEXTOS_PROYECTOS_EN: Record<string, TextosProyecto> = {
     aprendizaje: 'Working as a team with Git and coordinating tasks among four people.',
   },
   'pantalla-magica': {
-    subtitulo: 'Cinema management',
+    subtitulo: 'End-to-end cinema management',
     contexto: 'UTN project',
-    resumen: 'Movie and showtime management, image uploads and statistics for the cinema owner.',
+    resumen:
+      'Ticket sales with real-time seat selection, concessions, a loyalty program and a management dashboard with reports, charts and PDF/Excel export.',
     imagenes: {
+      '/proyectos/pantalla-magica/portada.webp': 'Dashboard with KPIs and daily revenue',
+      '/proyectos/pantalla-magica/dashboard.webp': 'Dashboard with KPIs and daily revenue',
+      '/proyectos/pantalla-magica/login.webp': 'Sign-in with demo access',
+      '/proyectos/pantalla-magica/actividad.webp': 'Activity log with the details of each change',
+      '/proyectos/pantalla-magica/informe-pdf.webp': 'Period report exported to PDF',
+      '/proyectos/pantalla-magica/celular.webp': 'Admin panel on mobile',
+      '/proyectos/pantalla-magica/inicio.webp': 'Home page with the featured movie now showing',
       '/proyectos/pantalla-magica/candy.webp':
         'Concession stand catalog with search and category filters',
-      '/proyectos/pantalla-magica/inicio.webp': 'Home page with the featured movie now showing',
     },
     problema:
-      'A cinema needed to manage its movie listings and showtimes, and see how it was doing.',
+      'A cinema needed to sell tickets and concessions online, validate entry with QR codes and let the owner see how the business was doing.',
     queHice: [
-      'Movie and showtime management (CRUD) with Angular.',
-      'Concession stand catalog with search, category filters and a button to add products.',
-      'Image uploads and statistics with Supabase, deployed on Firebase Hosting.',
+      'Ticket sales with real-time seat selection, digital tickets with QR codes and validation at the door.',
+      'Dashboard with KPIs compared to the previous period and revenue, movie and concession charts with Chart.js.',
+      'Reports computed in PostgreSQL with RPC functions, exportable to PDF and Excel.',
+      'Automatic activity log with triggers: who changed what and when, with the old and new values.',
+      'Read-only demo account so anyone can explore the panel, enforced in the database, not just in the UI.',
+      'Responsive admin panel (sidebar and tables as cards on mobile) and automatic deploys to Firebase with GitHub Actions.',
     ],
-    decisiones: ['Separate the public view from the admin view.'],
-    aprendizaje: 'How to handle files and images in the cloud.',
+    decisiones: [
+      'Compute reports in the database: the browser receives totals and never downloads thousands of purchases to add them up.',
+      'Security lives in Supabase (RLS and triggers): even if someone bypasses the UI, the database rejects what they are not allowed to do.',
+      'Load the PDF and Excel libraries only when exporting, so the dashboard opens fast.',
+    ],
+    aprendizaje: 'Designing security from the database up and turning sales data into information that helps make decisions.',
   },
 };
 

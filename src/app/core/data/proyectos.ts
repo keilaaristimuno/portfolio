@@ -78,26 +78,39 @@ export const PROYECTOS: Proyecto[] = [
   {
     id: 'pantalla-magica',
     nombre: 'Pantalla Mágica',
-    subtitulo: 'Gestión de cine',
+    subtitulo: 'Gestión integral de un cine',
     contexto: 'Proyecto UTN',
     resumen:
-      'Administración de películas y funciones, carga de imágenes y estadísticas para el dueño del cine.',
+      'Venta de entradas con butacas en tiempo real, candy, fidelización y un panel gerencial con reportes, gráficos y exportación a PDF y Excel.',
     stack: ['angular', 'supabase', 'firebase'],
     demoUrl: 'https://pantallamagica-25cb8.web.app/',
     codigoUrl: 'https://github.com/keilaaristimuno/Cine-prograIV',
-    portada: { src: '/proyectos/pantalla-magica/candy.webp', descripcion: 'Catálogo del candy de Pantalla Mágica', ancho: 1038, alto: 627 },
+    portada: { src: '/proyectos/pantalla-magica/portada.webp', descripcion: 'Dashboard con indicadores y facturación diaria', ancho: 1120, alto: 700 },
     capturas: [
+      { src: '/proyectos/pantalla-magica/dashboard.webp', descripcion: 'Dashboard con indicadores y facturación diaria', ancho: 1280, alto: 800 },
+      { src: '/proyectos/pantalla-magica/login.webp', descripcion: 'Inicio de sesión con acceso de demostración', ancho: 1280, alto: 800 },
+      { src: '/proyectos/pantalla-magica/actividad.webp', descripcion: 'Registro de actividad con el detalle de cada cambio', ancho: 1280, alto: 800 },
+      { src: '/proyectos/pantalla-magica/informe-pdf.webp', descripcion: 'Informe del período exportado a PDF', ancho: 910, alto: 1287 },
+      { src: '/proyectos/pantalla-magica/celular.webp', descripcion: 'Panel de administración en celular', ancho: 1156, alto: 800 },
       { src: '/proyectos/pantalla-magica/inicio.webp', descripcion: 'Inicio con la película destacada en cartelera', ancho: 1506, alto: 632 },
       { src: '/proyectos/pantalla-magica/candy.webp', descripcion: 'Catálogo del candy con búsqueda y filtros por categoría', ancho: 1038, alto: 627 },
     ],
-    problema: 'Un cine necesitaba cargar su cartelera y sus funciones, y ver cómo le va.',
+    problema:
+      'Un cine necesitaba vender entradas y productos del candy en línea, validar el acceso con QR y que el dueño pudiera ver cómo le va el negocio.',
     queHice: [
-      'ABM de películas y funciones con Angular.',
-      'Catálogo del candy con búsqueda, filtros por categoría y botón para agregar productos.',
-      'Carga de imágenes y estadísticas con Supabase, publicado en Firebase Hosting.',
+      'Venta de entradas con selección de butacas en tiempo real, entrada digital con QR y validación en la puerta.',
+      'Dashboard con indicadores comparados contra el período anterior y gráficos de facturación, películas y candy con Chart.js.',
+      'Reportes calculados en PostgreSQL con funciones RPC y exportación a PDF y Excel.',
+      'Registro de actividad automático con triggers: quién cambió qué y cuándo, con el valor anterior y el nuevo.',
+      'Cuenta de demostración de solo lectura para que cualquiera pueda recorrer el panel, bloqueada en la base de datos y no solo en la pantalla.',
+      'Panel responsive (menú lateral y tablas como tarjetas en celular) y deploy automático en Firebase con GitHub Actions.',
     ],
-    decisiones: ['Separar la vista del público de la del administrador.'],
-    aprendizaje: 'A manejar archivos e imágenes en la nube.',
+    decisiones: [
+      'Calcular los reportes en la base de datos: el navegador recibe totales y nunca descarga miles de compras para sumarlas.',
+      'La seguridad vive en Supabase (RLS y triggers): aunque alguien saltee la pantalla, la base rechaza lo que no le corresponde.',
+      'Cargar las librerías de PDF y Excel recién al exportar, para que el panel abra rápido.',
+    ],
+    aprendizaje: 'A diseñar la seguridad desde la base de datos y a convertir datos de ventas en información útil para decidir.',
   },
 ];
 
